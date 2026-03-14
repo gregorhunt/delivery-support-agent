@@ -135,11 +135,11 @@ def health():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
+    port = int(os.environ.get("PORT", 10000))
     print(f"\nSwiftShip support widget server → http://localhost:{port}")
     print("\nEmbed on Shopify by adding this to theme.liquid before </body>:")
     print(
         f'  <script src="https://YOUR-DOMAIN/widget.js"'
         f' data-server="https://YOUR-DOMAIN"></script>\n'
     )
-    app.run(debug=False, port=port, threaded=True)
+    app.run(debug=False, host="0.0.0.0", port=port, threaded=True)
